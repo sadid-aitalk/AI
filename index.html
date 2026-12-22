@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>S AI | Created by Sadbin Sadid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0a101d;
+      --bg-grad-1: rgba(45, 78, 128, 0.42);
+      --bg-grad-2: rgba(58, 36, 98, 0.34);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 100%);
+      --glass-bg-strong: linear-gradient(145deg, rgba(30, 44, 68, 0.72) 0%, rgba(16, 24, 39, 0.62) 100%);
+      --glass-user-bg: linear-gradient(145deg, rgba(96, 165, 250, 0.24) 0%, rgba(99, 102, 241, 0.14) 100%);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-border-hover: rgba(255, 255, 255, 0.4);
+      --glass-inset-top: rgba(255, 255, 255, 0.36);
+      --glass-inset-bottom: rgba(0, 0, 0, 0.38);
+      --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      --doodle-opacity: 1;
+      --drawer-bg: rgba(13, 21, 36, 0.86);
+      --code-bg: rgba(0, 0, 0, 0.42);
+      --link-color: #93c5fd;
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #dce6f4;
+      --bg-grad-1: rgba(147, 197, 253, 0.45);
+      --bg-grad-2: rgba(196, 181, 253, 0.38);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.36) 100%);
+      --glass-bg-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(241, 245, 249, 0.56) 100%);
+      --glass-user-bg: linear-gradient(145deg, rgba(59, 130, 246, 0.22) 0%, rgba(99, 102, 241, 0.15) 100%);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-border-hover: rgba(59, 130, 246, 0.55);
+      --glass-inset-top: rgba(255, 255, 255, 0.95);
+      --glass-inset-bottom: rgba(100, 116, 139, 0.16);
+      --glass-shadow: 0 12px 32px rgba(30, 41, 59, 0.12);
+      --drawer-bg: rgba(241, 245, 249, 0.88);
+      --code-bg: rgba(15, 23, 42, 0.08);
+      --link-color: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+    }
+
+    /* হোয়াটসঅ্যাপ ও AIBA Strangers স্টাইল ডুডল ব্যাকগ্রাউন্ড */
+    .app-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 18% 12%, var(--bg-grad-1) 0%, transparent 48%),
+        radial-gradient(circle at 82% 88%, var(--bg-grad-2) 0%, transparent 50%);
+    }
+
+    .app-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.065)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 28 h22 a5 5 0 0 1 5 5 v11 a5 5 0 0 1 -5 5 h-11 l-6 5 v-5 h-5 a5 5 0 0 1 -5 -5 v-11 a5 5 0 0 1 5 -5 z' transform='rotate(-8 33 38)'/%3E%3Cpath d='M92 32 c0-6 8-10 12-4 c4-6 12-2 12 4 c0 7-12 14-12 14 s-12-7-12-14 z'/%3E%3Cpath d='M165 36 a12 12 0 0 1 24 0 v7 a3 3 0 0 1 -3 3 h-2 v-10 h5 M165 36 v7 a3 3 0 0 0 3 3 h2 v-10 h-5'/%3E%3Ccircle cx='34' cy='108' r='11'/%3E%3Cpath d='M30 105 h.01 M38 105 h.01 M29 111 a6 6 0 0 0 10 0'/%3E%3Cpath d='M100 116 v-16 l12-3 v15 M100 116 a3 3 0 1 1 -3-3 M112 112 a3 3 0 1 1 -3-3'/%3E%3Cpath d='M178 96 l-8 13 h7 l-3 11 l10-14 h-7 z'/%3E%3Cpath d='M26 174 h16 v12 a6 6 0 0 1 -6 6 h-4 a6 6 0 0 1 -6 -6 z M42 177 h4 a3 3 0 0 1 0 6 h-4'/%3E%3Cpath d='M104 170 l16 7 l-9 4 l-4 9 z'/%3E%3Cpath d='M180 168 l3 9 l9 3 l-9 3 l-3 9 l-3-9 l-9-3 l9-3 z'/%3E%3Ccircle cx='72' cy='72' r='1.8'/%3E%3Ccircle cx='148' cy='148' r='1.8'/%3E%3Cpath d='M145 72 h6 M148 69 v6 M70 148 h6 M73 145 v6'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      pointer-events: none;
+    }
+
+    html[data-theme="light"] .app-bg::after {
+      filter: invert(1);
+      opacity: 0.7;
+    }
+
+    /* লিকুইড গ্লাস কমন ক্লাস */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1.5px 1.5px var(--glass-inset-top),
+        inset 0 -2px 5px var(--glass-inset-bottom),
+        var(--glass-shadow);
+    }
+
+    .glass-btn {
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .glass-btn:hover {
+      border-color: var(--glass-border-hover);
+      transform: translateY(-1px);
+    }
+
+    .glass-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* মেইন অ্যাপ লেআউট */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      height: 100dvh;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 14px 16px 14px;
+    }
+
+    /* টপ বার (AIBA Strangers-এর মতো পিল ও গোল বাটন) */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .top-left, .top-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .brand-pill {
+      height: 42px;
+      padding: 0 18px 0 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .online-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+      animation: pulseDot 2.2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(0.85); }
+    }
+
+    /* স্টাইলিশ S + সাধারণ AI */
+    .stylish-s {
+      font-family: 'Great Vibes', 'Playfair Display', Georgia, serif;
+      font-size: 1.95rem;
+      font-weight: 400;
+      background: linear-gradient(135deg, #93c5fd 0%, #c4b5fd 55%, #f9a8d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding-right: 4px;
+      line-height: 0.85;
+      display: inline-block;
+    }
+
+    html[data-theme="light"] .stylish-s {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 60%, #db2777 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .normal-ai {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* স্টাইলিশ লিকুইড গ্লাস সাইড টুলবক্স (Drawer) */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 12px;
+      bottom: 12px;
+      left: 12px;
+      width: min(300px, calc(100vw - 36px));
+      z-index: 50;
+      border-radius: 28px;
+      background: var(--drawer-bg);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1.5px 2px var(--glass-inset-top),
+        0 20px 50px rgba(0, 0, 0, 0.55);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateX(calc(-100% - 24px));
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .drawer-section-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      padding-left: 4px;
+    }
+
+    .drawer-pill-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      justify-content: flex-start;
+      gap: 10px;
+    }
+
+    .drawer-chip {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      justify-content: flex-start;
+      text-align: left;
+      gap: 8px;
+    }
+
+    .drawer-footer {
+      margin-top: auto;
+      padding: 12px 14px;
+      border-radius: 18px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .drawer-footer strong {
+      color: var(--text-primary);
+    }
+
+    /* চ্যাট এরিয়া */
+    .chat-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 2px 14px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+    }
+
+    /* ওয়েলকাম সেন্টার কার্ড (AIBA Strangers কার্ডের মতো) */
+    .welcome-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 12px 4px;
+    }
+
+    .welcome-card {
+      width: 100%;
+      max-width: 460px;
+      padding: 32px 24px;
+      border-radius: 28px;
+      text-align: center;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(26px) saturate(170%);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1.5px 2px var(--glass-inset-top),
+        inset 0 -2px 8px var(--glass-inset-bottom),
+        var(--glass-shadow);
+    }
+
+    .welcome-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+
+    .welcome-title .stylish-s {
+      font-size: 3.3rem;
+      padding-right: 6px;
+    }
+
+    .welcome-desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    .start-pill {
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      gap: 8px;
+    }
+
+    .quick-prompts {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .quick-chip {
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* চ্যাট বাবল */
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 88%;
+      animation: fadeUp 0.22s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-row.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-row.assistant {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .msg-bubble {
+      padding: 12px 16px;
+      border-radius: 22px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      word-wrap: break-word;
+    }
+
+    .msg-row.user .msg-bubble {
+      background: var(--glass-user-bg);
+      border-bottom-right-radius: 6px;
+    }
+
+    .msg-row.assistant .msg-bubble {
+      border-bottom-left-radius: 6px;
+    }
+
+    .msg-bubble p { margin-bottom: 8px; }
+    .msg-bubble p:last-child { margin-bottom: 0; }
+    .msg-bubble ul, .msg-bubble ol { padding-left: 18px; margin: 6px 0; }
+    .msg-bubble li { margin-bottom: 4px; }
+    .msg-bubble a { color: var(--link-color); text-decoration: underline; }
+    .msg-bubble code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.86em;
+    }
+    .msg-bubble pre {
+      background: var(--code-bg);
+      padding: 10px 12px;
+      border-radius: 12px;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+    .msg-bubble pre code { background: none; padding: 0; }
+
+    /* সোর্স লিংক পিল */
+    .sources-box {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .source-link {
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--link-color);
+      text-decoration: none;
+      max-width: 220px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* টাইপিং ডট */
+    .typing-dots {
+      display: inline-flex;
+      gap: 5px;
+      padding: 4px 2px;
+      align-items: center;
+    }
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-secondary);
+      animation: bounceDot 1.2s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.65); opacity: 0.45; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* নিচের ইনপুট বার (AIBA Strangers-এর মতো একদম ক্লিন ৩ বাটন লেআউট) */
+    .bottom-dock {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .dock-circle {
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      border-radius: 50%;
+    }
+
+    .input-pill {
+      flex: 1;
+      min-height: 46px;
+      border-radius: 999px;
+      padding: 4px 18px;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-pill input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .input-pill input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .dock-circle:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-bg"></div>
+
+  <!-- স্টাইলিশ সাইড টুলবক্স (Drawer) -->
+  <div id="drawerOverlay" class="drawer-overlay"></div>
+  <aside id="sideDrawer" class="side-drawer">
+    <div class="drawer-header">
+      <div style="display:flex;align-items:baseline;">
+        <span class="stylish-s" style="font-size:2.2rem;">S</span>
+        <span class="normal-ai" style="font-size:1.2rem;">AI</span>
+      </div>
+      <button id="closeDrawerBtn" class="glass glass-btn circle-btn" style="width:34px;height:34px;" aria-label="Close">✕</button>
+    </div>
+
+    <button id="drawerNewChat" class="glass glass-btn drawer-pill-btn">
+      <span>✦</span><span data-i18n="newChat">New Chat</span>
+    </button>
+
+    <div class="drawer-section-title" data-i18n="quickAsk">Quick Ask</div>
+    <button class="glass glass-btn drawer-chip quick-trigger" data-prompt-en="Who created S AI?" data-prompt-bn="S AI-কে কে বানিয়েছে?">
+      <span>✨</span><span data-i18n="q1">Who created S AI?</span>
+    </button>
+    <button class="glass glass-btn drawer-chip quick-trigger" data-prompt-en="Tell me about Saifan Sabit" data-prompt-bn="সাইফান সাবিত সম্পর্কে বলো">
+      <span>👤</span><span data-i18n="q2">Tell me about Saifan Sabit</span>
+    </button>
+    <button class="glass glass-btn drawer-chip quick-trigger" data-prompt-en="Latest tech news today" data-prompt-bn="আজকের গুরুত্বপূর্ণ টেক নিউজ কী?">
+      <span>🌐</span><span data-i18n="q3">Latest tech news today</span>
+    </button>
+
+    <div class="drawer-section-title" data-i18n="preferences">Preferences</div>
+    <button id="drawerLangBtn" class="glass glass-btn drawer-pill-btn">
+      <span>🌐</span><span id="drawerLangText">Switch to বাংলা</span>
+    </button>
+    <button id="drawerThemeBtn" class="glass glass-btn drawer-pill-btn">
+      <span id="drawerThemeIcon">☀️</span><span id="drawerThemeText">Light Mode</span>
+    </button>
+
+    <div class="glass drawer-footer">
+      <div data-i18n="developedBy">Developed by <strong>Sadbin Sadid</strong></div>
+      <div style="margin-top:4px;font-size:0.75rem;" data-i18n="footerSub">Live Google & Wikipedia Search • Custom Memory</div>
+    </div>
+  </aside>
+
+  <!-- মেইন ওয়েবসাইট -->
+  <div class="app-shell">
+    <!-- টপ নেভিগেশন বার -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button id="openDrawerBtn" class="glass glass-btn circle-btn" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="16" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <div class="glass brand-pill">
+          <span class="online-dot"></span>
+          <span style="display:inline-flex;align-items:baseline;">
+            <span class="stylish-s">S</span><span class="normal-ai">AI</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <button id="langToggleBtn" class="glass glass-btn circle-btn" title="Switch Language">EN</button>
+        <button id="themeToggleBtn" class="glass glass-btn circle-btn" title="Toggle Theme">
+          <svg id="themeSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- চ্যাট ও ওয়েলকাম এরিয়া -->
+    <main id="chatArea" class="chat-area">
+      <div id="welcomeWrap" class="welcome-wrap">
+        <div class="welcome-card">
+          <div class="welcome-title">
+            <span class="stylish-s">S</span><span>AI</span>
+          </div>
+          <p class="welcome-desc" data-i18n="welcomeDesc">
+            Smart, instant personal AI by Sadbin Sadid. Ask anything—powered by live web search & custom memory.
+          </p>
+          <button id="startChatBtn" class="glass glass-btn start-pill">
+            <span>✦</span><span data-i18n="startBtn">Start Chat</span>
+          </button>
+        </div>
+
+        <div class="quick-prompts">
+          <button class="glass glass-btn quick-chip quick-trigger" data-prompt-en="Who created S AI?" data-prompt-bn="S AI-কে কে বানিয়েছে?" data-i18n="q1">Who created S AI?</button>
+          <button class="glass glass-btn quick-chip quick-trigger" data-prompt-en="Tell me about Saifan Sabit" data-prompt-bn="সাইফান সাবিত সম্পর্কে বলো" data-i18n="q2">Tell me about Saifan Sabit</button>
+          <button class="glass glass-btn quick-chip quick-trigger" data-prompt-en="Latest tech news today" data-prompt-bn="আজকের গুরুত্বপূর্ণ টেক নিউজ কী?" data-i18n="q3">Latest tech news today</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- নিচের ইনপুট বার -->
+    <footer class="bottom-dock">
+      <button id="resetBtn" class="glass glass-btn dock-circle" title="New Chat">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+          <polyline points="21 3 21 9 15 9"></polyline>
+        </svg>
+      </button>
+
+      <div class="glass input-pill">
+        <input id="chatInput" type="text" autocomplete="off" placeholder="Ask S AI anything..." />
+      </div>
+
+      <button id="sendBtn" class="glass glass-btn dock-circle" title="Send">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="19" x2="12" y2="5"></line>
+          <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    const I18N = {
+      en: {
+        langCode: "EN",
+        drawerLang: "Switch to বাংলা",
+        newChat: "New Chat",
+        quickAsk: "Quick Ask",
+        preferences: "Preferences",
+        q1: "Who created S AI?",
+        q2: "Tell me about Saifan Sabit",
+        q3: "Latest tech news today",
+        developedBy: "Developed by <strong>Sadbin Sadid</strong>",
+        footerSub: "Live Google & Wikipedia Search • Custom Memory",
+        welcomeDesc: "Smart, instant personal AI by Sadbin Sadid. Ask anything—powered by live web search & custom memory.",
+        startBtn: "Start Chat",
+        placeholder: "Ask S AI anything...",
+        lightMode: "Light Mode",
+        darkMode: "Dark Mode",
+        errPrefix: "Error: ",
+      },
+      bn: {
+        langCode: "বাং",
+        drawerLang: "Switch to English",
+        newChat: "নতুন চ্যাট",
+        quickAsk: "দ্রুত প্রশ্ন",
+        preferences: "সেটিংস",
+        q1: "S AI-কে কে বানিয়েছে?",
+        q2: "সাইফান সাবিত সম্পর্কে বলো",
+        q3: "আজকের গুরুত্বপূর্ণ টেক নিউজ কী?",
+        developedBy: "নির্মাতা: <strong>সাদবিন সাদিদ</strong>",
+        footerSub: "লাইভ গুগল ও উইকিপিডিয়া সার্চ • কাস্টম মেমোরি",
+        welcomeDesc: "সাদবিন সাদিদের তৈরি স্মার্ট পার্সোনাল AI। যেকোনো প্রশ্ন করো—লাইভ ওয়েব সার্চ ও কাস্টম মেমোরি থেকে উত্তর পাবে।",
+        startBtn: "চ্যাট শুরু করো",
+        placeholder: "S AI-কে যেকোনো কিছু জিজ্ঞাসা করো...",
+        lightMode: "লাইট মোড",
+        darkMode: "ডার্ক মোড",
+        errPrefix: "সমস্যা হয়েছে: ",
+      },
+    };
+
+    let currentLang = "en";
+    let currentTheme = "dark";
+    let messages = [];
+    let isLoading = false;
+
+    const chatArea = document.getElementById("chatArea");
+    const welcomeWrap = document.getElementById("welcomeWrap");
+    const chatInput = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const startChatBtn = document.getElementById("startChatBtn");
+    const langToggleBtn = document.getElementById("langToggleBtn");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeSvg = document.getElementById("themeSvg");
+    const sideDrawer = document.getElementById("sideDrawer");
+    const drawerOverlay = document.getElementById("drawerOverlay");
+    const openDrawerBtn = document.getElementById("openDrawerBtn");
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    const drawerNewChat = document.getElementById("drawerNewChat");
+    const drawerLangBtn = document.getElementById("drawerLangBtn");
+    const drawerLangText = document.getElementById("drawerLangText");
+    const drawerThemeBtn = document.getElementById("drawerThemeBtn");
+    const drawerThemeIcon = document.getElementById("drawerThemeIcon");
+    const drawerThemeText = document.getElementById("drawerThemeText");
+
+    function setDrawer(open) {
+      sideDrawer.classList.toggle("open", open);
+      drawerOverlay.classList.toggle("open", open);
+    }
+
+    function applyLanguage() {
+      const t = I18N[currentLang];
+      langToggleBtn.textContent = t.langCode;
+      drawerLangText.textContent = t.drawerLang;
+      chatInput.placeholder = t.placeholder;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.innerHTML = t[key];
+      });
+      updateThemeLabels();
+    }
+
+    function updateThemeLabels() {
+      const t = I18N[currentLang];
+      if (currentTheme === "dark") {
+        drawerThemeIcon.textContent = "☀️";
+        drawerThemeText.textContent = t.lightMode;
+        themeSvg.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+      } else {
+        drawerThemeIcon.textContent = "🌙";
+        drawerThemeText.textContent = t.darkMode;
+        themeSvg.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      }
+    }
+
+    function toggleTheme() {
+      currentTheme = currentTheme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      updateThemeLabels();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "bn" : "en";
+      applyLanguage();
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatMarkdown(text) {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/```([\s\S]*?)```/g, (_, code) => `<pre><code>${code.trim()}</code></pre>`);
+      safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      safe = safe.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      safe = safe.replace(/\n/g, "<br>");
+      return safe;
+    }
+
+    function appendBubble(role, content, sources = []) {
+      welcomeWrap.style.display = "none";
+
+      const row = document.createElement("div");
+      row.className = `msg-row ${role}`;
+
+      const bubble = document.createElement("div");
+      bubble.className = "glass msg-bubble";
+      bubble.innerHTML = formatMarkdown(content);
+      row.appendChild(bubble);
+
+      if (sources && sources.length > 0) {
+        const sBox = document.createElement("div");
+        sBox.className = "sources-box";
+        sources.slice(0, 4).forEach((src) => {
+          const a = document.createElement("a");
+          a.className = "glass source-link";
+          a.href = src.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = "🌐 " + src.title;
+          sBox.appendChild(a);
+        });
+        row.appendChild(sBox);
+      }
+
+      chatArea.appendChild(row);
+      chatArea.scrollTop = chatArea.scrollHeight;
+      return row;
+    }
+
+    function showTyping() {
+      welcomeWrap.style.display = "none";
+      const row = document.createElement("div");
+      row.className = "msg-row assistant";
+      row.id = "typingIndicator";
+      row.innerHTML = `<div class="glass msg-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+      chatArea.appendChild(row);
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    function removeTyping() {
+      const el = document.getElementById("typingIndicator");
+      if (el) el.remove();
+    }
+
+    async function sendMessage(customText = null) {
+      if (isLoading) return;
+      const text = (customText !== null ? customText : chatInput.value).trim();
+      if (!text) return;
+
+      chatInput.value = "";
+      messages.push({ role: "user", content: text });
+      appendBubble("user", text);
+
+      isLoading = true;
+      sendBtn.disabled = true;
+      showTyping();
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages, lang: currentLang }),
+        });
+
+        const data = await res.json();
+        removeTyping();
+
+        if (!res.ok) {
+          appendBubble("assistant", I18N[currentLang].errPrefix + (data.error || "Failed to respond."));
+        } else {
+          messages.push({ role: "assistant", content: data.reply });
+          appendBubble("assistant", data.reply, data.sources || []);
+        }
+      } catch (err) {
+        removeTyping();
+        appendBubble("assistant", I18N[currentLang].errPrefix + err.message);
+      } finally {
+        isLoading = false;
+        sendBtn.disabled = false;
+        chatInput.focus();
+      }
+    }
+
+    function resetChat() {
+      messages = [];
+      chatArea.querySelectorAll(".msg-row").forEach((el) => el.remove());
+      welcomeWrap.style.display = "flex";
+      setDrawer(false);
+    }
+
+    // ইভেন্ট লিসেনার
+    openDrawerBtn.addEventListener("click", () => setDrawer(true));
+    closeDrawerBtn.addEventListener("click", () => setDrawer(false));
+    drawerOverlay.addEventListener("click", () => setDrawer(false));
+
+    langToggleBtn.addEventListener("click", toggleLanguage);
+    drawerLangBtn.addEventListener("click", toggleLanguage);
+
+    themeToggleBtn.addEventListener("click", toggleTheme);
+    drawerThemeBtn.addEventListener("click", toggleTheme);
+
+    resetBtn.addEventListener("click", resetChat);
+    drawerNewChat.addEventListener("click", resetChat);
+
+    startChatBtn.addEventListener("click", () => chatInput.focus());
+    sendBtn.addEventListener("click", () => sendMessage());
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    document.querySelectorAll(".quick-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const prompt = currentLang === "bn" ? btn.dataset.promptBn : btn.dataset.promptEn;
+        setDrawer(false);
+        sendMessage(prompt);
+      });
+    });
+
+    applyLanguage();
+  </script>
+</body>
+</html>
